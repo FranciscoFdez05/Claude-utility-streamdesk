@@ -1,0 +1,14 @@
+# Node.js
+node_modules/
+
+# Stream Deck files
+*.sdPlugin/bin
+*.sdPlugin/logs
+
+# Build output
+dist/
+*.streamDeckPlugin
+
+# Local settings: they can contain the plugin token
+.env
+.claude/settings.local.json

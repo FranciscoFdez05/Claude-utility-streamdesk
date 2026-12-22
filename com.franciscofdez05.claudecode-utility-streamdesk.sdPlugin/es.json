@@ -1,0 +1,17 @@
+{
+	"Name": "Claude Code Utility",
+	"Category": "Claude Code Utility",
+	"Description": "Vigila tus sesiones de Claude Code y aprueba o deniega sus permisos desde teclas físicas.",
+	"com.franciscofdez05.claudecode-utility-streamdesk.light": { "Name": "Luz de estado", "Tooltip": "Verde: terminado. Azul: trabajando. Amarillo: pregunta. Rojo: problema." },
+	"com.franciscofdez05.claudecode-utility-streamdesk.overview": { "Name": "Panel de sesiones", "Tooltip": "Cuántas sesiones hay de cada color. Pulsa para ir a la más urgente." },
+	"com.franciscofdez05.claudecode-utility-streamdesk.timer": { "Name": "Cronómetro", "Tooltip": "Duración del turno en curso, o del último." },
+	"com.franciscofdez05.claudecode-utility-streamdesk.status": { "Name": "Estado", "Tooltip": "Estado de la sesión activa y herramienta en curso." },
+	"com.franciscofdez05.claudecode-utility-streamdesk.approve": { "Name": "Aprobar", "Tooltip": "Aprueba el permiso que se ve en la tecla." },
+	"com.franciscofdez05.claudecode-utility-streamdesk.deny": { "Name": "Denegar", "Tooltip": "Deniega el permiso que se ve en la tecla." },
+	"com.franciscofdez05.claudecode-utility-streamdesk.always-allow": { "Name": "Siempre permitir", "Tooltip": "Aprueba y deja de preguntar durante esta sesión. Desactivada por defecto." },
+	"com.franciscofdez05.claudecode-utility-streamdesk.session": { "Name": "Cambiar de sesión", "Tooltip": "Cambia entre las sesiones de Claude Code." },
+	"com.franciscofdez05.claudecode-utility-streamdesk.notice": { "Name": "Avisos", "Tooltip": "Parpadea cuando termina un turno o Claude te espera. Pulsa para descartar." },
+	"com.franciscofdez05.claudecode-utility-streamdesk.mode": { "Name": "Modo y modelo", "Tooltip": "Modo de permisos y modelo de la sesión activa." },
+	"com.franciscofdez05.claudecode-utility-streamdesk.usage-session": { "Name": "Uso de la sesión", "Tooltip": "Porcentaje usado del límite de la sesión actual de 5 horas. Pulsa para actualizar." },
+	"com.franciscofdez05.claudecode-utility-streamdesk.usage-week": { "Name": "Uso semanal", "Tooltip": "Porcentaje usado del límite semanal. Pulsa para actualizar." }
+}

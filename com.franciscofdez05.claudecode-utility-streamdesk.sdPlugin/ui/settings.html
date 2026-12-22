@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+	<head>
+		<title>Claude Code Utility</title>
+		<meta charset="utf-8" />
+		<link rel="stylesheet" href="settings.css" />
+		<script src="sdpi-components.js"></script>
+	</head>
+	<body>
+		<div data-actions="approve deny always-allow" hidden>
+			<sdpi-item data-label="summary"><sdpi-checkbox setting="showsSummary" default="true"></sdpi-checkbox></sdpi-item>
+		</div>
+		<div data-actions="always-allow" hidden>
+			<sdpi-item data-label="enabled"><sdpi-checkbox setting="isEnabled"></sdpi-checkbox></sdpi-item>
+			<p class="warning" data-text="alwaysWarning"></p>
+		</div>
+		<div data-actions="deny" hidden>
+			<sdpi-item data-label="interrupt"><sdpi-checkbox setting="isInterrupting"></sdpi-checkbox></sdpi-item>
+		</div>
+		<div data-actions="light" hidden>
+			<sdpi-item data-label="allSessions"><sdpi-checkbox setting="watchesAllSessions" default="true"></sdpi-checkbox></sdpi-item>
+			<sdpi-item data-label="showText"><sdpi-checkbox setting="showsText" default="true"></sdpi-checkbox></sdpi-item>
+		</div>
+		<div data-actions="notice light" hidden>
+			<sdpi-item data-label="blinking"><sdpi-checkbox setting="isBlinking" default="true"></sdpi-checkbox></sdpi-item>
+		</div>
+
+		<sdpi-item data-label="status"><span id="status"></span></sdpi-item>
+		<sdpi-item data-label="port"><input id="port" type="number" min="1024" max="65535" /></sdpi-item>
+		<sdpi-item data-label="timeout"><input id="permissionTimeout" type="number" min="10" max="3600" /></sdpi-item>
+		<sdpi-item><button id="save" data-text="save"></button></sdpi-item>
+		<sdpi-item data-label="token">
+			<input id="token" type="password" readonly />
+			<button id="copyToken" data-text="copy"></button>
+		</sdpi-item>
+		<sdpi-item><button id="toggleHelp" data-text="help"></button></sdpi-item>
+		<div id="help" hidden>
+			<p data-text="helpIntro"></p>
+			<textarea id="command" rows="4" readonly></textarea>
+			<button id="copyCommand" data-text="copy"></button>
+			<p data-text="helpNote"></p>
+		</div>
+		<script src="settings.js"></script>
+	</body>
+</html>

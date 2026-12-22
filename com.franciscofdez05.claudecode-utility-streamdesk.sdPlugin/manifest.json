@@ -1,0 +1,187 @@
+{
+	"$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+	"Name": "Claude Code Utility",
+	"Version": "0.8.0.0",
+	"Author": "Francisco",
+	"Actions": [
+		{
+			"Name": "Status light",
+			"UUID": "com.franciscofdez05.claudecode-utility-streamdesk.light",
+			"Icon": "imgs/actions/light",
+			"Tooltip": "Green: finished. Blue: working. Yellow: question. Red: problem.",
+			"States": [
+				{
+					"Image": "imgs/keys/light",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Status",
+			"UUID": "com.franciscofdez05.claudecode-utility-streamdesk.status",
+			"Icon": "imgs/actions/status",
+			"Tooltip": "State of the active session and the tool in use.",
+			"States": [
+				{
+					"Image": "imgs/keys/status",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Approve",
+			"UUID": "com.franciscofdez05.claudecode-utility-streamdesk.approve",
+			"Icon": "imgs/actions/approve",
+			"Tooltip": "Approves the permission shown on the key.",
+			"SupportedInMultiActions": false,
+			"States": [
+				{
+					"Image": "imgs/keys/approve",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Deny",
+			"UUID": "com.franciscofdez05.claudecode-utility-streamdesk.deny",
+			"Icon": "imgs/actions/deny",
+			"Tooltip": "Denies the permission shown on the key.",
+			"SupportedInMultiActions": false,
+			"States": [
+				{
+					"Image": "imgs/keys/deny",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Always allow",
+			"UUID": "com.franciscofdez05.claudecode-utility-streamdesk.always-allow",
+			"Icon": "imgs/actions/always-allow",
+			"Tooltip": "Approves and stops asking during this session. Disabled by default.",
+			"SupportedInMultiActions": false,
+			"States": [
+				{
+					"Image": "imgs/keys/always-allow",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Switch session",
+			"UUID": "com.franciscofdez05.claudecode-utility-streamdesk.session",
+			"Icon": "imgs/actions/session",
+			"Tooltip": "Switches between Claude Code sessions.",
+			"Controllers": [
+				"Keypad",
+				"Encoder"
+			],
+			"Encoder": {
+				"layout": "$A1",
+				"Icon": "imgs/actions/session",
+				"TriggerDescription": {
+					"Rotate": "Switch session",
+					"Push": "Next session"
+				}
+			},
+			"States": [
+				{
+					"Image": "imgs/keys/session",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Notice",
+			"UUID": "com.franciscofdez05.claudecode-utility-streamdesk.notice",
+			"Icon": "imgs/actions/notice",
+			"Tooltip": "Blinks when a turn ends or Claude is waiting for you. Press to dismiss.",
+			"States": [
+				{
+					"Image": "imgs/keys/notice",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Mode and model",
+			"UUID": "com.franciscofdez05.claudecode-utility-streamdesk.mode",
+			"Icon": "imgs/actions/mode",
+			"Tooltip": "Permission mode and model of the active session.",
+			"States": [
+				{
+					"Image": "imgs/keys/mode",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Session overview",
+			"UUID": "com.franciscofdez05.claudecode-utility-streamdesk.overview",
+			"Icon": "imgs/actions/overview",
+			"Tooltip": "How many sessions are in each color. Press to go to the most urgent.",
+			"States": [
+				{
+					"Image": "imgs/keys/overview",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Turn timer",
+			"UUID": "com.franciscofdez05.claudecode-utility-streamdesk.timer",
+			"Icon": "imgs/actions/timer",
+			"Tooltip": "Duration of the current turn, or of the last one.",
+			"States": [
+				{
+					"Image": "imgs/keys/timer",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Session usage",
+			"UUID": "com.franciscofdez05.claudecode-utility-streamdesk.usage-session",
+			"Icon": "imgs/actions/usage-session",
+			"Tooltip": "Percentage used of the current 5-hour session limit. Press to refresh.",
+			"States": [
+				{
+					"Image": "imgs/keys/usage-session",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Weekly usage",
+			"UUID": "com.franciscofdez05.claudecode-utility-streamdesk.usage-week",
+			"Icon": "imgs/actions/usage-week",
+			"Tooltip": "Percentage used of the weekly limit. Press to refresh.",
+			"States": [
+				{
+					"Image": "imgs/keys/usage-week",
+					"ShowTitle": false
+				}
+			]
+		}
+	],
+	"Category": "Claude Code Utility",
+	"CategoryIcon": "imgs/plugin/category",
+	"CodePath": "bin/plugin.js",
+	"Description": "Monitor Claude Code sessions and approve or deny their permissions from physical keys.",
+	"Icon": "imgs/plugin/plugin",
+	"PropertyInspectorPath": "ui/settings.html",
+	"SDKVersion": 3,
+	"Software": {
+		"MinimumVersion": "7.1"
+	},
+	"OS": [
+		{
+			"Platform": "windows",
+			"MinimumVersion": "10"
+		}
+	],
+	"Nodejs": {
+		"Version": "24"
+	},
+	"UUID": "com.franciscofdez05.claudecode-utility-streamdesk"
+}

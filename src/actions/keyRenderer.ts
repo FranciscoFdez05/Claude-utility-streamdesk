@@ -44,10 +44,10 @@ export class KeyRenderer extends EventEmitter<{ render: [] }> {
 		});
 	}
 
-	// The timer only exists while something blinks or a turn is being timed.
+	// The timer only exists while something blinks or is being timed.
 	private updateAnimation(): void {
 		const { question, problem, working } = this.manager.countLights();
-		const isAnimated = this.manager.sessionWithNotice !== undefined || question + problem + working > 0;
+		const isAnimated = this.manager.sessionWithNotice !== undefined || question + problem + working > 0 || this.manager.getBackgroundTasks(true).length > 0;
 		if (isAnimated && !this.animationTimer) {
 			this.isBlinkOn = true;
 			this.animationTimer = setInterval(() => {

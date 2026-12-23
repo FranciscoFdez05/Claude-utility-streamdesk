@@ -33,6 +33,8 @@ export type KeyView = {
 	subtitle?: string;
 	// Free text, split into as many lines as fit.
 	detail?: string;
+	// The detail is a description, not a command: it is cut to two lines, without counting the rest.
+	isExcerpt?: boolean;
 	footer?: string;
 	isDimmed?: boolean;
 	// Frames the key: it is the selected one among several alike.
@@ -168,6 +170,14 @@ function renderGauge(view: KeyView, { percent }: NonNullable<KeyView["gauge"]>):
 }
 
 function layOutDetail(view: KeyView, maxLines: number): { lines: string[]; footer: string; hasHiddenText: boolean } {
+	if (view.isExcerpt) {
+		const { lines, hiddenLength } = wrapText(view.detail ?? "", 2);
+		const lastLine = lines.at(-1);
+		if (hiddenLength > 0 && lastLine !== undefined) {
+			lines[lines.length - 1] = `${[...lastLine].slice(0, lineLength - 1).join("")}…`;
+		}
+		return { lines, footer: view.footer ?? "", hasHiddenText: false };
+	}
 	const { lines, hiddenLength } = wrapText(view.detail ?? "", maxLines);
 	const hasHiddenText = hiddenLength > 0;
 	return { lines, footer: hasHiddenText ? `+${hiddenLength}` : (view.footer ?? ""), hasHiddenText };

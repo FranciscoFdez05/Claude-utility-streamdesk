@@ -4,6 +4,12 @@
 
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y las versiones, [SemVer](https://semver.org/lang/es/).
 
+## [Sin publicar]
+
+### Añadido
+
+- **Agentes en segundo plano**: muestra los agentes y procesos que siguen trabajando, con su descripción y el tiempo que llevan. No hace falta reinstalar los hooks.
+
 ## [0.8.0] - 2026-12-22
 
 Primera versión pública.
@@ -27,4 +33,5 @@ Primera versión pública.
 - Si no respondes a tiempo o algo falla, el plugin no aprueba ni deniega: decides en el terminal.
 - Las teclas ocultan los secretos que reconocen en las órdenes.
 
+[0.9.0]: https://github.com/FranciscoFdez05/Claude-utility-streamdesk/releases/tag/0.9.0
 [0.8.0]: https://github.com/FranciscoFdez05/Claude-utility-streamdesk/releases/tag/0.8.0

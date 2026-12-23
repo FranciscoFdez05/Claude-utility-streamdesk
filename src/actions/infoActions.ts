@@ -1,6 +1,6 @@
 import type { Action, DialDownEvent, DialRotateEvent, KeyDownEvent, WillAppearEvent, WillDisappearEvent } from "@elgato/streamdeck";
 import type { KeyView } from "../render/keyImage";
-import { buildLightView, buildModeView, buildNoticeView, buildOverviewView, buildSessionView, buildStatusView, buildTimerView } from "../render/keyViews";
+import { buildBackgroundView, buildLightView, buildModeView, buildNoticeView, buildOverviewView, buildSessionView, buildStatusView, buildTimerView } from "../render/keyViews";
 import { SessionKeys } from "../sessions/sessionKeys";
 import { pluginId, ViewAction, type ActionSettings } from "./viewAction";
 
@@ -38,6 +38,26 @@ export class OverviewAction extends ViewAction {
 
 	override onKeyDown(): void {
 		this.renderer.manager.focusMostUrgent();
+	}
+}
+
+export class BackgroundAction extends ViewAction {
+	override readonly manifestId = `${pluginId}.background`;
+	// Presses of each key, which decide the task that it shows.
+	private readonly positions = new Map<string, number>();
+
+	protected override buildView(actionId: string, settings: ActionSettings): KeyView {
+		return buildBackgroundView(this.renderer.context, settings, this.positions.get(actionId));
+	}
+
+	override onKeyDown(event: KeyDownEvent<ActionSettings>): void {
+		this.positions.set(event.action.id, (this.positions.get(event.action.id) ?? 0) + 1);
+		this.renderer.schedule();
+	}
+
+	override onWillDisappear(event: WillDisappearEvent<ActionSettings>): void {
+		this.positions.delete(event.action.id);
+		super.onWillDisappear(event);
 	}
 }
 

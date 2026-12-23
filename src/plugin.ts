@@ -1,5 +1,5 @@
 import streamDeck from "@elgato/streamdeck";
-import { LightAction, ModeAction, NoticeAction, OverviewAction, SessionAction, StatusAction, TimerAction } from "./actions/infoActions";
+import { BackgroundAction, LightAction, ModeAction, NoticeAction, OverviewAction, SessionAction, StatusAction, TimerAction } from "./actions/infoActions";
 import { KeyRenderer } from "./actions/keyRenderer";
 import { AlwaysAllowAction, ApproveAction, DenyAction } from "./actions/permissionAction";
 import { SessionUsageAction, WeekUsageAction } from "./actions/usageAction";
@@ -42,6 +42,7 @@ for (const action of [
 	new NoticeAction(renderer),
 	new ModeAction(renderer),
 	new OverviewAction(renderer),
+	new BackgroundAction(renderer),
 	new TimerAction(renderer),
 	new SessionUsageAction(renderer, usageMonitor),
 	new WeekUsageAction(renderer, usageMonitor)

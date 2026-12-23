@@ -9,6 +9,7 @@ export const glyphs = {
 	"notice": `<path d="M26 66V46a24 24 0 0 1 48 0v20l8 8H18zM43 84h14"/>`,
 	"light": `<circle cx="50" cy="50" r="20"/><path d="M50 12v6M50 82v6M12 50h6M82 50h6M23 23l4 4M73 73l4 4M77 23l-4 4M27 73l-4 4"/>`,
 	"overview": `<circle cx="32" cy="32" r="13"/><circle cx="68" cy="32" r="13"/><circle cx="32" cy="68" r="13"/><circle cx="68" cy="68" r="13"/>`,
+	"background": `<rect x="22" y="38" width="56" height="42" rx="10"/><path d="M50 38V22M12 54v10M88 54v10M40 55v7M60 55v7"/><circle cx="50" cy="18" r="4"/>`,
 	"timer": `<circle cx="50" cy="56" r="28"/><path d="M50 40v16h12M40 14h20"/>`,
 	"usage-session": `<path d="M50 18a32 32 0 1 1 -32 32"/><path d="M50 34v16h12"/>`,
 	"usage-week": `<path d="M50 18a32 32 0 1 1 -32 32"/><path d="M36 44h28M36 58h28"/>`,

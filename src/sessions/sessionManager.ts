@@ -4,7 +4,7 @@ import type { HookEvent } from "../server/hookSchemas";
 import type { PermissionDecision } from "../server/permissionResponse";
 import { PermissionQueue, type PendingPermission } from "./permissionQueue";
 import { buildSessionRule, isInteractiveTool } from "./sessionRule";
-import { applyEvent, createSession, getSessionLight, getSessionState, type Session, type SessionLight, type SessionState } from "./sessionState";
+import { applyEvent, createSession, getSessionLight, getSessionState, type RunningTask, type Session, type SessionLight, type SessionState } from "./sessionState";
 
 const idlePruneMs = 60 * 60 * 1000;
 const busyPruneMs = 6 * 60 * 60 * 1000;
@@ -84,6 +84,18 @@ export class SessionManager extends EventEmitter<SessionManagerEvents> {
 			counts[this.getLight(session)]++;
 		}
 		return counts;
+	}
+
+	// Background work of the active session or of all of them: agents first, then the oldest.
+	getBackgroundTasks(watchesAllSessions: boolean): { session: Session; task: RunningTask }[] {
+		const sessions = watchesAllSessions ? [...this.sessions.values()] : this.activeSession ? [this.activeSession] : [];
+		return sessions
+			.flatMap((session) => [...session.backgroundTasks.values()].map((task) => ({ session, task })))
+			.sort((a, b) => Number(b.task.kind === "agent") - Number(a.task.kind === "agent") || a.task.startedAt - b.task.startedAt);
+	}
+
+	getElapsedMs(startedAt: number): number {
+		return this.getNow() - startedAt;
 	}
 
 	// Duration of the current turn of the active session, or of the last one.
@@ -226,7 +238,7 @@ export class SessionManager extends EventEmitter<SessionManagerEvents> {
 		const now = this.getNow();
 		let hasChanged = false;
 		for (const session of [...this.sessions.values()]) {
-			const limit = session.isProcessing ? busyPruneMs : idlePruneMs;
+			const limit = session.isProcessing || session.backgroundTasks.size > 0 ? busyPruneMs : idlePruneMs;
 			if (now - session.lastActivityAt > limit && !this.permissions.first(session.sessionId)) {
 				this.removeSession(session.sessionId);
 				hasChanged = true;

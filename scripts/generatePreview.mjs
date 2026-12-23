@@ -40,6 +40,18 @@ const buildLight = (eventName) => {
 };
 manager.handleEvent({ eventName: "StopFailure", ...failed });
 
+const buildBackground = (isRunning) => {
+	let now = 0;
+	const backgroundManager = new sessions.SessionManager(() => {}, () => now);
+	const runningTasks = [
+		{ taskId: "agent", kind: "agent", label: "Revisar los tests" },
+		{ taskId: "shell", kind: "process", label: "Servidor" }
+	];
+	backgroundManager.handleEvent({ eventName: "Stop", sessionId: "background", ...session, runningTasks: isRunning ? runningTasks : [] });
+	now = 154_000;
+	return views.buildBackgroundView({ ...context, manager: backgroundManager }, {});
+};
+
 const allKeys = [
 	buildLight("Stop"),
 	buildLight("UserPromptSubmit"),
@@ -57,6 +69,8 @@ const allKeys = [
 	views.buildUsageView(context, { session: 35, week: 78 }, "week"),
 	views.buildUsageView(context, { session: 94, week: 78 }, "session"),
 	views.buildTimerView(context),
+	buildBackground(true),
+	buildBackground(false),
 	...buildQuietKeys()
 ];
 const headerKeys = [

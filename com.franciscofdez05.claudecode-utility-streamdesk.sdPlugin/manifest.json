@@ -1,7 +1,7 @@
 {
 	"$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
 	"Name": "Claude Code Utility",
-	"Version": "0.8.0.0",
+	"Version": "0.9.0.0",
 	"Author": "Francisco",
 	"Actions": [
 		{
@@ -123,6 +123,18 @@
 			"States": [
 				{
 					"Image": "imgs/keys/overview",
+					"ShowTitle": false
+				}
+			]
+		},
+		{
+			"Name": "Background agents",
+			"UUID": "com.franciscofdez05.claudecode-utility-streamdesk.background",
+			"Icon": "imgs/actions/background",
+			"Tooltip": "Agents and processes running in the background. Press to see the next one.",
+			"States": [
+				{
+					"Image": "imgs/keys/background",
 					"ShowTitle": false
 				}
 			]

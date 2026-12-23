@@ -43,6 +43,12 @@ describe("key image", () => {
 		expect(renderKeySvg({ tone: "approve", title: "A", detail: "y".repeat(100) })).toContain("+58");
 	});
 
+	it("cuts a description with an ellipsis and keeps the footer", () => {
+		const svg = renderKeySvg({ tone: "processing", title: "A", detail: "word ".repeat(20), isExcerpt: true, footer: "my-app" });
+		expect(svg).toContain("…");
+		expect(svg).toContain("my-app");
+	});
+
 	it("escapes markup and removes characters that could disguise a command", () => {
 		const svg = renderKeySvg({ tone: "approve", title: "<b>&", detail: "a\u202Eb\u0007" });
 		expect(svg).toContain("&lt;b&gt;&amp;");

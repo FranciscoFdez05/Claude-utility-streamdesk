@@ -2,8 +2,10 @@ import { describe, expect, it, vi } from "vitest";
 import { parseHookEvent, type HookEvent } from "../../src/server/hookSchemas";
 import type { PermissionDecision } from "../../src/server/permissionResponse";
 import { SessionManager } from "../../src/sessions/sessionManager";
+import { buildBackgroundView } from "../../src/render/keyViews";
+import { getStrings } from "../../src/render/strings";
 import { getCurrentTool } from "../../src/sessions/sessionState";
-import { bash, hook } from "../helpers";
+import { bash, hook, toSnakeCase } from "../helpers";
 
 function parse(eventName: string, sessionId: string, extra: object = {}): HookEvent {
 	const event = parseHookEvent(hook(eventName, sessionId, extra));
@@ -118,6 +120,82 @@ describe("light", () => {
 		emit("Stop", "s1");
 		now += 5000;
 		expect(manager.activeTurnMs).toBe(65_000);
+	});
+});
+
+// Payloads captured from Claude Code 2.1.354.
+describe("background tasks", () => {
+	const agentTask = { id: "a1", type: "subagent", status: "running", description: "Review" };
+	const shellTask = { id: "b1", type: "shell", status: "running", description: "Dev server", command: "npm run dev" };
+	const launchAgent = { toolName: "Agent", toolInput: { description: "Review", prompt: "private" }, toolResponse: { status: "async_launched", agentId: "a1" } };
+	const launchShell = { toolName: "Bash", toolInput: { command: "npm run dev", description: "Dev server" }, toolResponse: { backgroundTaskId: "b1" } };
+	const finish = (taskId: string) => ({ prompt: `<task-notification>\n<task-id>${taskId}</task-id>\n<status>completed</status>\n</task-notification>` });
+	const labels = (manager: SessionManager, watchesAllSessions = true) => manager.getBackgroundTasks(watchesAllSessions).map(({ task }) => task.label);
+
+	it("follows agents and processes until they finish", () => {
+		let now = 0;
+		const { manager, emit } = setUp(() => now);
+		emit("PostToolUse", "s1", launchShell);
+		now = 1000;
+		emit("PostToolUse", "s1", launchAgent);
+		expect(labels(manager)).toEqual(["Review", "Dev server"]);
+		now = 5000;
+		emit("Stop", "s1", { backgroundTasks: [shellTask, agentTask] });
+		expect(manager.getBackgroundTasks(true).map(({ task }) => task.startedAt)).toEqual([1000, 0]);
+		emit("SubagentStop", "s1", { agentId: "a1", backgroundTasks: [shellTask, agentTask] });
+		expect(labels(manager)).toEqual(["Dev server"]);
+		emit("UserPromptSubmit", "s1", finish("b1"));
+		expect(labels(manager)).toEqual([]);
+	});
+
+	it("corrects itself with the list sent at the end of the turn", () => {
+		const { manager, emit } = setUp();
+		emit("PostToolUse", "s1", launchShell);
+		emit("Stop", "s1");
+		expect(labels(manager)).toEqual(["Dev server"]);
+		emit("Stop", "s1", { backgroundTasks: [agentTask, null, { type: "shell" }] });
+		expect(labels(manager)).toEqual(["Review"]);
+		emit("PostToolUse", "s1", { toolName: "TaskStop", toolInput: toSnakeCase({ taskId: "a1" }) });
+		expect(labels(manager)).toEqual([]);
+	});
+
+	it("ignores foreground work and prompts that only mention a task", () => {
+		const { manager, emit } = setUp();
+		emit("PostToolUse", "s1", { ...launchAgent, toolResponse: { status: "completed", agentId: "a2" } });
+		emit("PostToolUse", "s1", bash("ls", { toolResponse: { stdout: "" } }));
+		expect(labels(manager)).toEqual([]);
+		emit("PostToolUse", "s1", launchShell);
+		emit("UserPromptSubmit", "s1", { prompt: `look: ${finish("b1").prompt}` });
+		expect(labels(manager)).toEqual(["Dev server"]);
+	});
+
+	it("does not keep the prompt or the tool result", () => {
+		const event = parse("PostToolUse", "s1", { ...launchShell, toolResponse: { backgroundTaskId: "b1", stdout: "private" } });
+		expect(JSON.stringify(event)).not.toContain("private");
+		expect(JSON.stringify(parse("UserPromptSubmit", "s1", { prompt: "private" }))).not.toContain("private");
+	});
+
+	it("shows one task at a time, of all sessions or only the active one", () => {
+		let now = 0;
+		const { manager, emit } = setUp(() => now);
+		const context = { manager, strings: getStrings("en"), problem: null, isBlinkOn: true };
+		expect(buildBackgroundView(context, {}).isDimmed).toBe(true);
+		emit("Stop", "s1", { backgroundTasks: [shellTask] });
+		emit("Stop", "s2", { backgroundTasks: [agentTask] });
+		now = 65_000;
+		expect(buildBackgroundView(context, {})).toMatchObject({ title: "1:05", subtitle: "Agent 1/2", detail: "Review", footer: "s2" });
+		expect(buildBackgroundView(context, {}, 1)).toMatchObject({ subtitle: "Process 2/2", footer: "s1" });
+		expect(buildBackgroundView(context, {}, 2).subtitle).toBe("Agent 1/2");
+		expect(buildBackgroundView(context, { watchesAllSessions: false })).toMatchObject({ subtitle: "Process", footer: "s1" });
+	});
+
+	it("keeps a quiet session while something runs in it", () => {
+		let now = 0;
+		const { manager, emit } = setUp(() => now);
+		emit("Stop", "s1", { backgroundTasks: [shellTask] });
+		now = 2 * 60 * 60 * 1000;
+		manager.pruneInactive();
+		expect(manager.sessionCount).toBe(1);
 	});
 });
 

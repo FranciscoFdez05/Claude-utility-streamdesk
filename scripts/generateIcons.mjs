@@ -9,7 +9,7 @@ const { drawGlyph } = await server.ssrLoadModule("/src/render/glyphs.ts");
 await server.close();
 
 const keyColors = {
-	"light": "#22b14c", "overview": "#2f7df6", "timer": "#2563b8", "usage-session": "#2f7df6", "usage-week": "#7a4cc2",
+	"light": "#22b14c", "overview": "#2f7df6", "background": "#2563b8", "timer": "#2563b8", "usage-session": "#2f7df6", "usage-week": "#7a4cc2",
 	"status": "#2f7d4f", "approve": "#1f9d55", "deny": "#c93a3a", "always-allow": "#c98a12", "session": "#2563b8", "notice": "#c98a12", "mode": "#7a4cc2"
 };
 const stroke = `fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"`;

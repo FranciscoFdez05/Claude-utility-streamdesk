@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { readBackgroundFields, type BackgroundFields } from "./backgroundFields";
 
 export const hookEventNames = [
 	"UserPromptSubmit",
@@ -52,7 +53,7 @@ const hookEventSchema = z
 	})
 	.refine((event) => !toolEventNames.has(event.eventName) || event.toolName !== undefined, "toolName is required");
 
-export type HookEvent = z.infer<typeof hookEventSchema>;
+export type HookEvent = z.infer<typeof hookEventSchema> & BackgroundFields;
 
 export function parseHookEvent(body: unknown): HookEvent | null {
 	if (typeof body !== "object" || body === null || Array.isArray(body)) {
@@ -61,5 +62,5 @@ export function parseHookEvent(body: unknown): HookEvent | null {
 	const source = body as Record<string, unknown>;
 	const mapped = Object.fromEntries(Object.entries(fieldMap).map(([target, origin]) => [target, source[origin] ?? undefined]));
 	const result = hookEventSchema.safeParse(mapped);
-	return result.success ? result.data : null;
+	return result.success ? { ...result.data, ...readBackgroundFields(source) } : null;
 }

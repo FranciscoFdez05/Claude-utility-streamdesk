@@ -38,7 +38,7 @@ class FakeHost {
 		const pluginUuid = program === "openDeck" ? `${pluginId}.sdPlugin` : pluginId;
 		const info = {
 			application: { font: "", language: "es", platform: "windows", platformVersion: "10", version: program === "openDeck" ? "7.1.0" : "8.0.0.24582" },
-			plugin: { uuid: pluginUuid, version: "0.8.0.0" }, devicePixelRatio: 1, colors: {},
+			plugin: { uuid: pluginUuid, version: "0.9.0.0" }, devicePixelRatio: 1, colors: {},
 			devices: [{ id: "device", name: "Test", size: { rows: 3, columns: 5 }, type: 0 }]
 		};
 		const { port: hostPort } = server.address() as net.AddressInfo;
@@ -183,6 +183,22 @@ describe.each(["elgato", "openDeck"] as const)("built plugin in %s", (program) =
 		host.appear("usage-week");
 		await host.shows("usage-session", "17%");
 		await host.shows("usage-week", "83%");
+	});
+
+	it("shows the background work and moves to the next task when pressed", async () => {
+		host = await FakeHost.start(program);
+		host.appear("background");
+		const backgroundTasks = [
+			{ id: "a1", type: "subagent", status: "running", description: "Review" },
+			{ id: "b1", type: "shell", status: "running", description: "Server" }
+		];
+		await host.post(hook("Stop", "s1", { backgroundTasks }));
+		await host.shows("background", "Agente 1/2");
+		await host.shows("background", "0:01");
+		host.press("background");
+		await host.shows("background", "Proceso 2/2");
+		await host.post(hook("Stop", "s1", { backgroundTasks: [] }));
+		await host.shows("background", "Nada en");
 	});
 
 	it("answers a different session from each session key", async () => {

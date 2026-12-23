@@ -9,7 +9,7 @@
 <h1 align="center">Claude-utility-streamdesk</h1>
 
 <p align="center">
-	<a href="https://github.com/FranciscoFdez05/Claude-utility-streamdesk/releases/latest"><img src="https://img.shields.io/badge/versi%C3%B3n-0.8.0-2563B8" alt="Versión 0.8.0" /></a>
+	<a href="https://github.com/FranciscoFdez05/Claude-utility-streamdesk/releases/latest"><img src="https://img.shields.io/badge/versi%C3%B3n-0.9.0-2563B8" alt="Versión 0.9.0" /></a>
 	<img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4" alt="Windows 10 y 11" />
 	<img src="https://img.shields.io/badge/Linux-con%20OpenDeck-FCC624" alt="Linux con OpenDeck" />
 	<img src="https://img.shields.io/badge/Stream%20Deck-7.1%2B-14181D" alt="Stream Deck 7.1 o superior" />
@@ -35,6 +35,7 @@ Vigila tus sesiones de Claude Code y aprueba o deniega sus permisos desde un Str
 | **Avisos** | Parpadea cuando termina un turno o Claude te espera, hasta que la pulsas |
 | **Modo y modelo** | Modo de permisos y modelo de la sesión activa |
 | **Panel de sesiones** | Cuántas sesiones hay de cada color. Al pulsarla, va a la más urgente |
+| **Agentes en segundo plano** | Agentes y procesos que siguen trabajando, con su descripción y el tiempo que llevan. Al pulsarla, muestra el siguiente |
 | **Cronómetro** | Duración del turno en curso, o del último |
 | **Uso de la sesión** y **Uso semanal** | Círculo con el porcentaje usado de cada límite de tu plan. Al pulsarla, se actualiza |
 
@@ -238,6 +239,7 @@ Mientras alguna de estas teclas está visible, el plugin ejecuta `claude -p /usa
 | Resumen | Sí | Quítalo para no mostrar órdenes en la tecla |
 | Parar a Claude | No | En **Denegar**: además de denegar, detiene el turno. La tecla pasa a llamarse «Parar» |
 | Todas las sesiones | Sí | En **Luz de estado**: quítalo para vigilar solo la activa |
+| Todas las sesiones | Sí | En **Agentes en segundo plano**: quítalo para ver solo los de la activa |
 | Mostrar texto | Sí | En **Luz de estado**: quítalo para ver solo el color |
 | Parpadear | Sí | En **Luz de estado** y **Avisos** |
 
@@ -262,6 +264,7 @@ En Bash y PowerShell autoriza solo la orden exacta, y no se ofrece si contiene `
 - Si respondes en el terminal, la tecla puede seguir mostrando la petición hasta que termine la herramienta. Pulsarla no cambia tu respuesta.
 - En ejecuciones `claude -p` sin nadie que responda, un permiso espera a la tecla hasta que venza el tiempo.
 - El aviso «Espera tu respuesta» llega al minuto y solo en sesiones de terminal o en segundo plano.
+- Si un agente o proceso termina mientras Claude trabaja, la tecla puede seguir mostrándolo hasta que acabe el turno. El tiempo cuenta desde que el plugin lo ve por primera vez.
 - Solo se puede parar a Claude al denegar un permiso, no en cualquier momento. Enfocar el terminal no está incluido.
 
 ### Modelo de amenazas

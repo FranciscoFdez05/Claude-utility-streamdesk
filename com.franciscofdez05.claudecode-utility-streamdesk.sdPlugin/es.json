@@ -4,6 +4,7 @@
 	"Description": "Vigila tus sesiones de Claude Code y aprueba o deniega sus permisos desde teclas físicas.",
 	"com.franciscofdez05.claudecode-utility-streamdesk.light": { "Name": "Luz de estado", "Tooltip": "Verde: terminado. Azul: trabajando. Amarillo: pregunta. Rojo: problema." },
 	"com.franciscofdez05.claudecode-utility-streamdesk.overview": { "Name": "Panel de sesiones", "Tooltip": "Cuántas sesiones hay de cada color. Pulsa para ir a la más urgente." },
+	"com.franciscofdez05.claudecode-utility-streamdesk.background": { "Name": "Agentes en segundo plano", "Tooltip": "Agentes y procesos que siguen trabajando en segundo plano. Pulsa para ver el siguiente." },
 	"com.franciscofdez05.claudecode-utility-streamdesk.timer": { "Name": "Cronómetro", "Tooltip": "Duración del turno en curso, o del último." },
 	"com.franciscofdez05.claudecode-utility-streamdesk.status": { "Name": "Estado", "Tooltip": "Estado de la sesión activa y herramienta en curso." },
 	"com.franciscofdez05.claudecode-utility-streamdesk.approve": { "Name": "Aprobar", "Tooltip": "Aprueba el permiso que se ve en la tecla." },

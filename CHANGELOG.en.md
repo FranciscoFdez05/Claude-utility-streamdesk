@@ -4,6 +4,12 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [SemVer](https://semver.org).
 
+## [Unreleased]
+
+### Added
+
+- **Background agents**: shows the agents and processes that are still running, with their description and elapsed time. The hooks do not need to be reinstalled.
+
 ## [0.8.0] - 2026-12-22
 
 First public version.
@@ -27,4 +33,5 @@ First public version.
 - If you do not answer in time or something fails, the plugin neither approves nor denies: you decide in the terminal.
 - The keys hide the secrets they recognize in commands.
 
+[0.9.0]: https://github.com/FranciscoFdez05/Claude-utility-streamdesk/releases/tag/0.9.0
 [0.8.0]: https://github.com/FranciscoFdez05/Claude-utility-streamdesk/releases/tag/0.8.0

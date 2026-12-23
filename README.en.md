@@ -9,7 +9,7 @@
 <h1 align="center">Claude-utility-streamdesk</h1>
 
 <p align="center">
-	<a href="https://github.com/FranciscoFdez05/Claude-utility-streamdesk/releases/latest"><img src="https://img.shields.io/badge/version-0.8.0-2563B8" alt="Version 0.8.0" /></a>
+	<a href="https://github.com/FranciscoFdez05/Claude-utility-streamdesk/releases/latest"><img src="https://img.shields.io/badge/version-0.9.0-2563B8" alt="Version 0.9.0" /></a>
 	<img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4" alt="Windows 10 and 11" />
 	<img src="https://img.shields.io/badge/Linux-with%20OpenDeck-FCC624" alt="Linux with OpenDeck" />
 	<img src="https://img.shields.io/badge/Stream%20Deck-7.1%2B-14181D" alt="Stream Deck 7.1 or later" />
@@ -35,6 +35,7 @@ Monitor your Claude Code sessions and approve or deny their permissions from a S
 | **Notice** | Blinks when a turn ends or Claude is waiting for you, until you press it |
 | **Mode and model** | Permission mode and model of the active session |
 | **Session overview** | How many sessions are in each color. Pressing it goes to the most urgent |
+| **Background agents** | Agents and processes that are still running, with their description and elapsed time. Pressing it shows the next one |
 | **Turn timer** | Duration of the current turn, or of the last one |
 | **Session usage** and **Weekly usage** | Ring with the percentage used of each limit of your plan. Pressing it refreshes it |
 
@@ -239,6 +240,7 @@ While any of these keys is visible, the plugin runs `claude -p /usage` every 2 m
 | Summary | On | Turn it off to keep commands off the key |
 | Stop Claude | Off | On **Deny**: it also stops the turn. The key is then called "Stop" |
 | All sessions | On | On **Status light**: turn it off to watch only the active one |
+| All sessions | On | On **Background agents**: turn it off to see only those of the active one |
 | Show text | On | On **Status light**: turn it off to see only the color |
 | Blink | On | On **Status light** and **Notice** |
 
@@ -263,6 +265,7 @@ In Bash and PowerShell it authorizes only the exact command, and it is not offer
 - If you answer in the terminal, the key may keep showing the request until the tool finishes. Pressing it does not change your answer.
 - In `claude -p` runs with nobody to answer, a permission waits for the key until the time runs out.
 - The "Waiting for you" notice arrives after a minute, and only in terminal or background sessions.
+- If an agent or process finishes while Claude is working, the key may keep showing it until the turn ends. The time counts from when the plugin first sees it.
 - Claude can only be stopped when denying a permission, not at any moment. Focusing the terminal is not included.
 
 ### Threat model

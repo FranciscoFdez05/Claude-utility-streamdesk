@@ -1,3 +1,4 @@
+import type { BackgroundTask } from "../server/backgroundFields";
 import type { HookEvent } from "../server/hookSchemas";
 import { isInteractiveTool } from "./sessionRule";
 
@@ -7,6 +8,8 @@ export type SessionState = "idle" | "processing" | "awaitingPermission" | "await
 export type SessionLight = "finished" | "working" | "question" | "problem";
 
 export type SessionNotice = "turnEnded" | "inputPending" | null;
+
+export type RunningTask = BackgroundTask & { startedAt: number };
 
 export type Session = {
 	sessionId: string;
@@ -20,6 +23,8 @@ export type Session = {
 	notice: SessionNotice;
 	// Running tools by tool use id, with the agent that launched them.
 	activeTools: Map<string, { toolName: string; agentId: string | undefined }>;
+	// Agents and processes that keep running after the turn that launched them, by id.
+	backgroundTasks: Map<string, RunningTask>;
 	permissionMode: string | null;
 	model: string | null;
 	lastActivityAt: number;
@@ -38,6 +43,7 @@ export function createSession(event: HookEvent, now: number): Session {
 		hasFailed: false,
 		notice: null,
 		activeTools: new Map(),
+		backgroundTasks: new Map(),
 		permissionMode: null,
 		model: null,
 		lastActivityAt: now,
@@ -54,6 +60,8 @@ export function applyEvent(session: Session, event: HookEvent, now: number): voi
 		session.permissionMode = event.permissionMode ?? session.permissionMode;
 		session.model = event.model ?? session.model;
 	}
+
+	updateBackgroundTasks(session, event, now);
 
 	switch (event.eventName) {
 		case "UserPromptSubmit":
@@ -142,6 +150,26 @@ export function getSessionLight(session: Session, hasPendingPermission: boolean)
 
 export function getCurrentTool(session: Session): string | null {
 	return [...session.activeTools.values()].at(-1)?.toolName ?? null;
+}
+
+function updateBackgroundTasks(session: Session, event: HookEvent, now: number): void {
+	const tasks = session.backgroundTasks;
+	const add = (task: BackgroundTask) => tasks.set(task.taskId, { ...task, startedAt: tasks.get(task.taskId)?.startedAt ?? now });
+	if (event.runningTasks) {
+		const runningIds = new Set(event.runningTasks.map((task) => task.taskId));
+		for (const taskId of [...tasks.keys()].filter((id) => !runningIds.has(id))) {
+			tasks.delete(taskId);
+		}
+		event.runningTasks.forEach(add);
+	}
+	if (event.launchedTask) {
+		add(event.launchedTask);
+	}
+	event.finishedTaskIds?.forEach((taskId) => tasks.delete(taskId));
+	// The list sent when an agent stops still includes that agent.
+	if (event.eventName === "SubagentStop" && event.agentId) {
+		tasks.delete(event.agentId);
+	}
 }
 
 function startWork(session: Session, now: number): void {

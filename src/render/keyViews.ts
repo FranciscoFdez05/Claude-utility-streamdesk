@@ -7,7 +7,7 @@ import { getCurrentTool, type Session } from "../sessions/sessionState";
 import type { GlyphName } from "./glyphs";
 import type { KeyView, Tone } from "./keyImage";
 import type { Strings } from "./strings";
-import { shortenToolName, summarizeTool } from "./summary";
+import { hideSecrets, shortenToolName, summarizeTool } from "./summary";
 
 export type Problem = "portInUse" | "serverFailed" | "hooksMissing" | "hooksOutdated" | "invalidToken";
 
@@ -22,6 +22,7 @@ export type PermissionKeySettings = { showsSummary?: boolean };
 export type AlwaysAllowSettings = PermissionKeySettings & { isEnabled?: boolean };
 export type DenySettings = PermissionKeySettings & { isInterrupting?: boolean };
 export type NoticeSettings = { isBlinking?: boolean };
+export type BackgroundSettings = { watchesAllSessions?: boolean };
 export type LightSettings = NoticeSettings & { watchesAllSessions?: boolean; showsText?: boolean };
 
 // A permission key also reports which request it shows: pressing it acts only on that one.
@@ -101,6 +102,26 @@ export function buildLightView({ manager, strings, problem, isBlinkOn }: ViewCon
 
 export function buildOverviewView({ manager, strings }: ViewContext): KeyView {
 	return { tone: "neutral", title: strings.sessions, counts: manager.countLights() };
+}
+
+// Shows one task at a time; "position" grows with each press and wraps around.
+export function buildBackgroundView({ manager, strings }: ViewContext, settings: BackgroundSettings, position = 0): KeyView {
+	const tasks = manager.getBackgroundTasks(settings.watchesAllSessions !== false);
+	const index = tasks.length > 0 ? position % tasks.length : 0;
+	const current = tasks[index];
+	if (!current) {
+		return { tone: "neutral", icon: "background", title: strings.background, detail: strings.noBackground, isDimmed: true };
+	}
+	const { session, task } = current;
+	return {
+		tone: "processing",
+		icon: "background",
+		title: formatDuration(manager.getElapsedMs(task.startedAt)),
+		subtitle: tasks.length > 1 ? `${strings[task.kind]} ${index + 1}/${tasks.length}` : strings[task.kind],
+		detail: hideSecrets(task.label),
+		isExcerpt: true,
+		footer: getSessionName(session)
+	};
 }
 
 export function buildTimerView({ manager, strings }: ViewContext): KeyView {

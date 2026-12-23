@@ -4,7 +4,7 @@ Repite la lista en cada combinación: **Windows + Elgato**, **Windows + OpenDeck
 
 ## Instalación
 
-- [ ] Instala el archivo `.streamDeckPlugin`. Aparece «Claude Code Utility» con 12 acciones e iconos.
+- [ ] Instala el archivo `.streamDeckPlugin`. Aparece «Claude Code Utility» con 13 acciones e iconos.
 - [ ] Coloca todas las acciones. Sin hooks, todas menos las de uso muestran «Hooks no instalados» y la luz está en rojo.
 - [ ] Los ajustes se abren y muestran puerto, espera y token.
 - [ ] El botón de copiar el token funciona.
@@ -24,6 +24,7 @@ Repite la lista en cada combinación: **Windows + Elgato**, **Windows + OpenDeck
 - [ ] Responde a otra en el terminal: la tecla se apaga cuando termina la herramienta.
 - [ ] Pulsa Esc ante una petición: la tecla se apaga al momento.
 - [ ] La luz pasa por azul, amarillo parpadeante y verde. El cronómetro avanza y se para al terminar.
+- [ ] Pide un agente y una orden en segundo plano: Agentes en segundo plano muestra los dos al pulsarla, y se apaga cuando terminan.
 - [ ] Con «Parar a Claude» activado, Denegar se llama «Parar» y detiene el turno.
 - [ ] Con dos sesiones, el panel cuenta las dos y al pulsarlo va a la más urgente.
 - [ ] Con dos teclas de sesión y dos sesiones, cada una muestra la suya. Al pulsarla se enmarca y Estado cambia a esa sesión.
